@@ -21,6 +21,22 @@
    * asteroid belt is non-obvious how to do smart routing
    * generally try to group nodes that are consistently within 1 light second of each other
 
+## Mobile terrestial assets
+* Planes
+    * air.earth  
+    * Tail numbers and flight numbers should be node identifiers
+        * n201aa.reg.air.earth and aa123.sign.air.earth should refer to the same plane when it's flying a route
+        * .reg. (tail registration - permanent)  .sign.  ( call sign or flight number - transient)
+        * Opportunistic node names should be geographically applied
+             * aa123.sign.jp.air.earth when in Japanese air traffic control 
+        * American Airlines may also set up aa123.sign.aa.com.ip.earth
+* Ocean going vessels
+    * sea.earth
+        * titanic.sea.earth 
+             * Use international ship registry for unique naming
+             * Opportunistically titanic.sea.uk.earth when along the coast
+* Opportunistic geographical node names should be selected by information in routing protocols.  Picking an allowed name from the closest routes, especially ones attached to the next-hop
+
 ## Integrate the existing domain hierarchy into a Sol wide naming system
 * <domain name>.ip.<geographical bound>
     * .ip is not currently a TLD so there is no conflict with existing domains
@@ -43,13 +59,13 @@ The node namespace is everything after the node identifier  dtn://example.com/no
 * Common bundle services should be top level names
     * echo, mail, time
 * Users should have a namespace of their own similar to the /home directory
-    * /user/<username> and /user/<user ID> should be reserved for whatever listeners an authenticated user wishes to run
+    * /user/\<username\> and /user/\<user ID\> should be reserved for whatever listeners an authenticated user wishes to run
         * Both namespaces should be available to each user 
     * Applications triggered by bundles to these names should run with the credentials of those users
         * Security considerations or straight lockout of /user/root and /user/Administrator should be considered
 * Services bound to a name should also receive all subdirectories of those same names
     * A /mail registration should also receive /mail/jack and /mail/jill to allow building services that can relatively easily connected to
-        * With this kind of setup.  A simple dtn bundle with sender eid of dtn://example.com.ip.earth/mail/alice recipient eid of dtn://spacex.com.ip.mars/mail/bob and a payload of UTF-8 "Subject: Howdy Martian\n\nHow are the hydroponics doing?\n -Alice" should be delivered directly to a standard email inbox with that simple message as the subject and body
+        * With this kind of setup.  A simple dtn bundle with sender eid of dtn://example.com.ip.earth/mail/alice recipient eid of dtn://spacex.com.ip.mars/mail/bob and a payload of UTF-8 "Subject: Howdy Martian\\n\\nHow are the hydroponics doing?\n -Alice" should be delivered directly to a standard email inbox with that simple message as the subject and body
 
 
 
